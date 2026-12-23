@@ -44,6 +44,7 @@
 {% endblock %}
 {% block extra_js %}
 <script>
+  let pollIntervalId = null;
   async function get_results(resultDiv){
     const taskId = resultDiv.dataset.taskId;
     const url = resultDiv.dataset.url;
@@ -56,6 +57,9 @@
       const data = await response.json(); 
       resultDiv.textContent = data.task_result;
       console.log(typeof(data.task_result));
+      if (data.task_result === 'Done'){
+        clearInterval(pollIntervalId);
+      }
     } catch (error) {
       console.error("Error fetching results:", error);
     }
@@ -66,7 +70,7 @@
     if (!resultDiv) {
         return;
     }
-    setInterval(() => get_results(resultDiv), 1500);
+    pollIntervalId = setInterval(() => get_results(resultDiv), 1500);
   });
 
 </script>

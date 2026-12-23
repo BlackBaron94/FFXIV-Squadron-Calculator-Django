@@ -23,7 +23,7 @@
             "label": "WSL",
             "type": "shell",
             "command": "wsl",
-            "presentation": {"group": "fullstack1", "panel": "dedicated"}
+            "presentation": {"group": "fullstack2", "panel": "dedicated"}
         },
         {
             "label": "Celery",

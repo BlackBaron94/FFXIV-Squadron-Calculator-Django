@@ -17,7 +17,7 @@ from django.shortcuts import redirect
 from django.urls import reverse_lazy
 from .models import SquadronMember, SquadronMissionType, SquadronMission
 from .forms import SquadronMemberForm, ChemistryForm, SquadronMissionForm
-from .tasks import count_a_lot
+from .tasks import count_a_lot, optimize
 
 def homepage_redirect(request):
     return redirect(reverse_lazy("members"))
@@ -162,6 +162,9 @@ class MissionOptimizerView(MyCreateView):
         # Instance should have an object by now.
         mission = self.object
         task_id = count_a_lot.delay()
+        task_id = optimize.delay(
+            mission.id
+        )
         return self.render_to_response(
             self.get_context_data(task=task_id)
         )

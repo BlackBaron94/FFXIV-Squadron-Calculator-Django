@@ -259,6 +259,12 @@ class SquadronMission(TimeStampedModel):
     def __str__(self):
         return f"{self.mission_type.title}"
 
+    def __gt__(self, other):
+        return self.success_chance_message < other.success_chance_message
+    
+    def __lt__(self, other):
+        return self.success_chance_message > other.success_chance_message
+
 class Chemistry(TimeStampedModel):
     condition_proc = models.CharField(
         verbose_name="Condition that procs chemistry",
